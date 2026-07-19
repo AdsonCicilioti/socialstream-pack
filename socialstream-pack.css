@@ -1,19 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&display=swap');
 
 :root {
-  --font-family: 'Roboto', sans-serif;
-  --name-size: 22px;
-  --name-weight: 700;
-  --message-size: 25px;
-  --message-weight: 500;
+  --font-family: 'Barlow', sans-serif;
+  --name-size: 18px;
+  --name-weight: 900;
+  --message-size: 16px;
+  --message-weight: 400;
   --message-color: #121A25;
-  --message-bg: #E3E3E3;
+  --message-bg: #ffffff;
   --message-bg-opacity: 1;
-  --spacing: 16px;
-  --stripe-size: 35px;
-  --stripe-offset: 7px;
+  --spacing: 11px;
+  --stripe-size: 28px;
+  --stripe-offset: 6px;
   --stripe-speed: 1.2s;
   --max-message-width: 720px;
+
+  /* fundo pontilhado do pack */
+  --panel-bg: #e7e7e7;
+  --dot-color: rgba(114, 145, 230, .28);
+  --dot-size: 3px;
+  --dot-gap: 10px;
 }
 
 html,
@@ -36,7 +42,11 @@ body {
   gap: var(--spacing) !important;
   padding: 20px !important;
   overflow: hidden !important;
-  background: transparent !important;
+
+  /* visual pontilhado semelhante ao preview original */
+  background-color: var(--panel-bg) !important;
+  background-image: radial-gradient(circle, var(--dot-color) var(--dot-size), transparent calc(var(--dot-size) + .5px)) !important;
+  background-size: var(--dot-gap) var(--dot-gap) !important;
 }
 
 #output.streamPackOutput > .chatMsg {
@@ -46,14 +56,14 @@ body {
   width: auto !important;
   max-width: min(var(--max-message-width), calc(100vw - 40px));
   min-height: 0 !important;
-  margin: 0 !important;
+  margin: 0 0 0 8px !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   overflow: visible !important;
   opacity: 0;
   visibility: visible !important;
-  transform: translateX(-20px);
+  transform: translateX(-16px);
   background: transparent !important;
   box-shadow: none !important;
   color: var(--message-color);
@@ -73,9 +83,7 @@ body {
 
 .innerChat {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  display: block;
   max-width: 100%;
   word-break: break-word;
 }
@@ -87,11 +95,7 @@ body {
 }
 
 .profilePicture {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border-radius: 50%;
-  object-fit: cover;
+  display: none !important;
 }
 
 .topline {
@@ -99,11 +103,12 @@ body {
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 0 8px 4px 4px;
+  gap: 5px;
+  min-height: 20px;
+  padding: 0 6px 3px 0;
   font-size: var(--name-size);
   font-weight: var(--name-weight);
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .meta,
@@ -113,7 +118,12 @@ body {
   align-items: center;
 }
 
+.badgeHolder {
+  order: 0;
+}
+
 .meta {
+  order: 1;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -125,32 +135,32 @@ body {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  text-shadow: none;
 }
 
 .badges {
-  gap: 3px;
+  gap: 2px;
 }
 
 .badge {
   display: inline-block;
   width: auto;
-  height: 1em;
+  height: 18px;
   margin: 0;
   object-fit: contain;
   vertical-align: middle;
 }
 
 .platformBadge {
-  height: 1.05em;
-  margin-right: 2px;
+  height: 18px;
+  margin: 0;
 }
 
 .messageHolder {
   position: relative;
   display: inline-block;
   max-width: 100%;
-  padding: 10px 13px;
+  padding: 11px 10px 10px;
   isolation: isolate;
 }
 
@@ -162,6 +172,7 @@ body {
   height: 100%;
   background: var(--message-bg);
   opacity: var(--message-bg-opacity);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
   transform-origin: left center;
   animation: pack-bg-in .6s cubic-bezier(.55,.05,.25,1) both;
 }
@@ -172,19 +183,21 @@ body {
   left: calc(-1 * var(--stripe-offset));
   bottom: calc(-1 * var(--stripe-offset));
   z-index: -2;
-  width: var(--stripe-size);
-  height: var(--stripe-size);
-  background-image: linear-gradient(
+  width: calc(100% + var(--stripe-offset));
+  height: calc(100% + var(--stripe-offset));
+  background-image: repeating-linear-gradient(
     -45deg,
-    var(--stripe-color) 25%,
-    transparent 25%,
-    transparent 50%,
-    var(--stripe-color) 50%,
-    var(--stripe-color) 75%,
-    transparent 75%,
-    transparent
+    var(--stripe-color) 0 3px,
+    transparent 3px 7px
   );
-  background-size: 10px 10px;
+  clip-path: polygon(
+    0 0,
+    var(--stripe-offset) 0,
+    var(--stripe-offset) calc(100% - var(--stripe-offset)),
+    100% calc(100% - var(--stripe-offset)),
+    100% 100%,
+    0 100%
+  );
   animation: pack-stripes-in .6s cubic-bezier(.2,.8,.2,1) both,
              pack-stripes var(--stripe-speed) linear .6s infinite;
 }
@@ -198,6 +211,7 @@ body {
   font-weight: var(--message-weight);
   line-height: 1.25;
   color: var(--message-color);
+  white-space: normal;
   animation: pack-message-in .3s ease .72s both;
 }
 
@@ -207,13 +221,13 @@ body {
   display: inline-block;
   width: auto;
   max-width: 2em;
-  height: 1.5em;
-  margin: -.15em .08em 0;
+  height: 1.35em;
+  margin: -.1em .08em 0;
   object-fit: contain;
   vertical-align: middle;
 }
 
-/* Elementos originais do dock que não fazem parte do pack */
+/* Remove completamente o layout visual original do dock */
 .chatMsg > .queueid,
 .chatMsg > .time-arrived,
 .chatMsg > .hl-source-type,
@@ -229,8 +243,18 @@ body {
 }
 
 @keyframes pack-stripes-in {
-  from { width: 0; height: 0; opacity: 0; }
-  to { width: var(--stripe-size); height: var(--stripe-size); opacity: 1; }
+  from { opacity: 0; clip-path: polygon(0 0,0 0,0 100%,0 100%,0 100%,0 100%); }
+  to {
+    opacity: 1;
+    clip-path: polygon(
+      0 0,
+      var(--stripe-offset) 0,
+      var(--stripe-offset) calc(100% - var(--stripe-offset)),
+      100% calc(100% - var(--stripe-offset)),
+      100% 100%,
+      0 100%
+    );
+  }
 }
 
 @keyframes pack-stripes {

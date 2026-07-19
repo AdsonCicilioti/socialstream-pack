@@ -132,7 +132,7 @@
     badges.appendChild(cloneBadges(originalName));
     badgeHolder.appendChild(badges);
 
-    topline.append(meta, badgeHolder);
+    topline.append(badgeHolder, meta);
 
     const messageHolder = document.createElement('div');
     messageHolder.className = 'messageHolder';
