@@ -1,0 +1,512 @@
+/* =========================================================
+   SOCIAL STREAM NINJA — CHATBOX ADAPTADO DO STREAM PACK
+   CSS puro: não altera o HTML e não exige JavaScript.
+   ========================================================= */
+
+/*
+  Ajustes principais
+*/
+:root {
+  --font-family: "Barlow", sans-serif;
+
+  --name-size: 16px;
+  --name-weight: 600;
+
+  --message-size: 16px;
+  --message-weight: 500;
+  --message-color: #121a25;
+
+  --message-bg: 255, 255, 255;
+  --message-bg-opacity: 0.96;
+
+  --spacing: 14px;
+  --message-padding-y: 8px;
+  --message-padding-x: 14px;
+
+  --stripe-size: 28px;
+  --stripe-offset: 6px;
+  --stripe-line-size: 8px;
+
+  --badge-size: 14px;
+  --source-icon-size: 16px;
+  --avatar-size: 32px;
+
+  --youtube-color: #ff0033;
+  --twitch-color: #9146ff;
+  --kick-color: #53fc18;
+  --default-accent: #8ff52c;
+
+  --enter-duration: 800ms;
+  --enter-easing: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Opcional: importe ou troque pela fonte do pack */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap");
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  /* background: transparent !important; */
+  background-color: rgba(18, 26, 37, .2);
+}
+
+body {
+  font-family: var(--font-family);
+}
+
+#output.output {
+  box-sizing: border-box;
+  position: absolute;
+  inset: auto 0 0 0;
+
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--spacing);
+
+  width: 100%;
+  max-height: 100vh;
+  padding: 24px;
+
+  overflow: hidden;
+  background: transparent !important;
+}
+
+/* =========================================================
+   CADA MENSAGEM
+   ========================================================= */
+
+#output > .highlight-chat {
+  /*
+    Cor padrão. É substituída por plataforma logo abaixo.
+  */
+  --accent: var(--default-accent);
+
+  box-sizing: border-box;
+  position: relative;
+
+  display: grid !important;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "avatar source name"
+    "avatar message message";
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+
+  width: fit-content;
+  max-width: min(100%, 760px);
+  min-width: 0;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: var(--message-color);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+
+  transform-origin: left bottom;
+  animation: pack-message-enter var(--enter-duration) var(--enter-easing) both;
+}
+
+/* Accent por plataforma */
+#output > .highlight-chat[data-source-type="youtube"] {
+  --accent: var(--youtube-color);
+}
+
+#output > .highlight-chat[data-source-type="twitch"] {
+  --accent: var(--twitch-color);
+}
+
+#output > .highlight-chat[data-source-type="kick"] {
+  --accent: var(--kick-color);
+}
+
+/* Remove estilos alternados do dock */
+#output > .highlight-chat.odd,
+#output > .highlight-chat:nth-child(odd),
+#output > .highlight-chat:nth-child(even) {
+  background: transparent !important;
+}
+
+/* =========================================================
+   ÍCONE DA PLATAFORMA
+   ========================================================= */
+
+#output > .highlight-chat > .hl-source-type {
+  grid-area: source;
+
+  display: block !important;
+  position: relative !important;
+
+  width: var(--source-icon-size) !important;
+  height: var(--source-icon-size) !important;
+  min-width: var(--source-icon-size);
+  min-height: var(--source-icon-size);
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  object-fit: contain;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  z-index: 4;
+}
+
+/* =========================================================
+   AVATAR
+   Para ocultar, troque display:block por display:none.
+   ========================================================= */
+
+#output > .highlight-chat > .hl-profile-pic {
+  grid-area: avatar;
+
+  display: block !important;
+  position: relative !important;
+
+  width: var(--avatar-size) !important;
+  height: var(--avatar-size) !important;
+  min-width: var(--avatar-size);
+  min-height: var(--avatar-size);
+
+  margin: 0 4px 8px 0 !important;
+  padding: 0 !important;
+
+  object-fit: cover;
+  border: 2px solid var(--accent) !important;
+  border-radius: 0% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  align-self: end;
+  z-index: 4;
+}
+
+/* =========================================================
+   NOME E BADGES
+   ========================================================= */
+
+#output > .highlight-chat > .hl-name {
+  grid-area: name;
+
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 4px 1px 0 !important;
+
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+
+  font-family: var(--font-family) !important;
+  font-size: var(--name-size) !important;
+  font-weight: var(--name-weight) !important;
+  line-height: 1.05 !important;
+  color: var(--accent) !important;
+  text-shadow: none !important;
+
+  position: relative !important;
+  z-index: 4;
+}
+
+#output > .highlight-chat > .hl-name .hl-badge {
+  display: inline-block !important;
+  position: relative !important;
+
+  width: auto !important;
+  height: var(--badge-size) !important;
+  max-width: calc(var(--badge-size) * 1.4);
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  object-fit: contain;
+  vertical-align: middle;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   MENSAGEM
+   ========================================================= */
+
+#output > .highlight-chat > .hl-message,
+#output > .highlight-chat > .hl-content {
+  grid-area: message;
+
+  box-sizing: border-box;
+  position: relative !important;
+  isolation: isolate;
+
+  display: block !important;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 52px;
+
+  margin: 0 0 8px 0 !important;
+  padding:
+    var(--message-padding-y)
+    var(--message-padding-x) !important;
+
+  overflow: visible !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal !important;
+
+  font-family: var(--font-family) !important;
+  font-size: var(--message-size) !important;
+  font-weight: var(--message-weight) !important;
+  line-height: 1.25 !important;
+  color: var(--message-color) !important;
+  text-align: left !important;
+  text-shadow: none !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: 0 10px 25px rgba(18, 26, 37, 0.15);
+
+  z-index: 3;
+}
+
+/* Fundo expansível do pack */
+#output > .highlight-chat > .hl-message::before,
+#output > .highlight-chat > .hl-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(var(--message-bg), var(--message-bg-opacity));
+
+  transform-origin: left center;
+  animation: pack-bg-enter 600ms var(--enter-easing) 100ms both;
+
+  z-index: -1;
+}
+
+/* Bloco de listras diagonais */
+#output > .highlight-chat > .hl-message::after,
+#output > .highlight-chat > .hl-content::after {
+  content: "";
+  position: absolute;
+
+  left: calc(-1 * var(--stripe-offset));
+  bottom: calc(-1 * var(--stripe-offset));
+
+  width: var(--stripe-size);
+  height: var(--stripe-size);
+
+  background-image:
+    linear-gradient(
+      -45deg,
+      var(--accent) 25%,
+      transparent 25%,
+      transparent 50%,
+      var(--accent) 50%,
+      var(--accent) 75%,
+      transparent 75%,
+      transparent
+    );
+  background-size: var(--stripe-line-size) var(--stripe-line-size);
+
+  pointer-events: none;
+  animation:
+    pack-stripes-enter 600ms var(--enter-easing) both,
+    pack-stripes-move 2.4s linear 600ms infinite;
+
+  z-index: -2;
+}
+
+/* Garante que o conteúdo real apareça depois do fundo */
+#output > .highlight-chat > .hl-message > *,
+#output > .highlight-chat > .hl-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   EMOTES, IMAGENS E LINKS
+   ========================================================= */
+
+#output > .highlight-chat > .hl-message img,
+#output > .highlight-chat > .hl-content img {
+  display: inline-block !important;
+  position: relative !important;
+
+  width: auto !important;
+  height: 1.5em !important;
+  max-width: 4em;
+
+  margin: 0 0.08em !important;
+  padding: 0 !important;
+
+  vertical-align: -0.35em;
+  object-fit: contain;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#output > .highlight-chat a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+/* =========================================================
+   ELEMENTOS DO SOCIAL STREAM QUE NÃO FARÃO PARTE DO DESIGN
+   ========================================================= */
+
+#output > .highlight-chat > .queueid,
+#output > .highlight-chat > .time-arrived {
+  display: none !important;
+}
+
+/* Remove indicadores, menus ou elementos auxiliares conhecidos */
+#output .context-menu,
+#output .menu,
+#output .menu-trigger {
+  display: none !important;
+}
+
+/* =========================================================
+   ANIMAÇÕES
+   ========================================================= */
+
+@keyframes pack-message-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 8px, 0);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes pack-bg-enter {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pack-stripes-enter {
+  from {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  to {
+    opacity: 1;
+    width: var(--stripe-size);
+    height: var(--stripe-size);
+  }
+}
+
+@keyframes pack-stripes-move {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position:
+      var(--stripe-line-size)
+      var(--stripe-line-size);
+  }
+}
+
+/* =========================================================
+   OPCIONAIS
+   Descomente conforme necessário.
+   ========================================================= */
+
+
+  /* 1. Ocultar avatar e deixar apenas ícone, nome e mensagem: */
+
+#output > .highlight-chat {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "source name"
+    "message message";
+}
+
+#output > .highlight-chat > .hl-profile-pic {
+  display: none !important;
+}
+
+
+/*
+  2. Usar uma única cor em todas as plataformas:
+
+#output > .highlight-chat {
+  --accent: #8ff52c !important;
+}
+*/
+
+/*
+  3. Ocultar o ícone da plataforma:
+
+#output > .highlight-chat {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "avatar name"
+    "avatar message";
+}
+
+#output > .highlight-chat > .hl-source-type {
+  display: none !important;
+}
+*/
+
+/*
+  4. Remover avatar e ícone:
+
+#output > .highlight-chat {
+  display: block !important;
+}
+
+#output > .highlight-chat > .hl-profile-pic,
+#output > .highlight-chat > .hl-source-type {
+  display: none !important;
+}
+
+#output > .highlight-chat > .hl-name {
+  margin-bottom: 3px !important;
+}
+*/
